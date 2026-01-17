@@ -14,9 +14,9 @@ function AutoTestResults({
   const [results, setResults] = useState([]);
   const [running, setRunning] = useState(false);
   const [errorSummary, setErrorSummary] = useState("");
-  const [lastRole, setLastRole] = useState(""); // 🔹 Rol değişimi için
+  const [lastRole, setLastRole] = useState("");
 
-  const resultContainerRef = useRef(null);
+  const resultContainerRef = useRef(null)
   const cancelRef = useRef(false);
 
   const wait = (ms) => new Promise((res) => setTimeout(res, ms));
@@ -29,7 +29,6 @@ function AutoTestResults({
     if (manualMode && scenarioEndpoints?.length > 0) {
       runTest(scenarioEndpoints);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [runScenarioToken]);
 
   const runTest = async (list = endpoints) => {
@@ -111,7 +110,6 @@ function AutoTestResults({
         setSuccessMessage("✅ Başarılı!");
         setError(null);
 
-        // 🔹 Rol değişimini kontrol et
         const currentRole =
           res.data?.role ||
           (res.data?.isAdmin !== undefined
